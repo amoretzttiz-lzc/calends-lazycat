@@ -1,7 +1,7 @@
 usage: |
   Calends 订阅账本与续费提醒。
   首次访问需输入初始化令牌（Setup Token）以设置管理员密码，令牌自动保存在 /lzcapp/var/data/setup-token 并输出于首次启动日志。
-  已默认关闭匿名遥测（CALENDS_TELEMETRY=0），并为 /mcp（Streamable HTTP，Bearer 鉴权）与 /cal/（32位令牌私有 ICS 日历）开启独立鉴权直通。
+  已默认关闭匿名遥测（CALENDS_TELEMETRY=0），并为 /mcp（Streamable HTTP，Bearer 鉴权）、/cal/（32位令牌私有 ICS 日历）、/api/sync/v1/（移动端 App 扫码配对与同步令牌鉴权）及 OAuth 2.1 发现/令牌端点开启独立鉴权直通。
 application:
   subdomain: calends
   background_task: true
@@ -9,12 +9,18 @@ application:
     - /mcp
     - /cal/
     - /healthz
+    - /api/sync/v1/
+    - /.well-known/oauth-protected-resource
+    - /.well-known/oauth-authorization-server
+    - /oauth/register
+    - /oauth/token
+    - /oauth/revoke
   routes:
     - /=http://calends.community.lazycat.app.calends.lzcapp:8787
 services:
   calends:
-    # upstream: ghcr.io/imetn/calends:1.99.0
-    image: ghcr.io/imetn/calends:1.99.0
+    # upstream: ghcr.io/imetn/calends:1.101.0
+    image: ghcr.io/imetn/calends:1.101.0
     environment:
       - PORT=8787
       - DATA_DIR=/data
