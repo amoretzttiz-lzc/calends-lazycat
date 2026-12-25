@@ -19,8 +19,8 @@ application:
     - /=http://calends.community.lazycat.app.calends.lzcapp:8787
 services:
   calends:
-    # upstream: ghcr.io/imetn/calends:1.104.0
-    image: ghcr.io/imetn/calends:1.104.0
+    # upstream: ghcr.io/imetn/calends:1.107.0
+    image: ghcr.io/imetn/calends:1.107.0
     environment:
       - PORT=8787
       - DATA_DIR=/data
